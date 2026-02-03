@@ -13,10 +13,42 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+        guard let windowScene = (scene as? UIWindowScene) else { return }
+
+        let window = UIWindow(windowScene: windowScene)
+        let tabBarController = UITabBarController()
+
+        let mainVC = ViewController()
+        mainVC.tabBarItem = UITabBarItem(title: "Главная", image: UIImage(systemName: "camera"), tag: 0)
+
+        let resultsVC = ResultsViewController()
+        resultsVC.tabBarItem = UITabBarItem(title: "Результат", image: UIImage(systemName: "sparkles"), tag: 1)
+
+        let historyVC = HistoryProgressViewController()
+        historyVC.tabBarItem = UITabBarItem(title: "История", image: UIImage(systemName: "clock.arrow.circlepath"), tag: 2)
+
+        tabBarController.viewControllers = [
+            UINavigationController(rootViewController: mainVC),
+            UINavigationController(rootViewController: resultsVC),
+            UINavigationController(rootViewController: historyVC)
+        ]
+
+        let appearance = UITabBarAppearance()
+        appearance.configureWithDefaultBackground()
+        appearance.backgroundEffect = UIBlurEffect(style: .systemUltraThinMaterialLight)
+        appearance.backgroundColor = Theme.screenBackground.withAlphaComponent(0.9)
+        appearance.stackedLayoutAppearance.selected.iconColor = Theme.accent
+        appearance.stackedLayoutAppearance.selected.titleTextAttributes = [.foregroundColor: Theme.accent]
+        appearance.stackedLayoutAppearance.normal.iconColor = Theme.secondaryText
+        appearance.stackedLayoutAppearance.normal.titleTextAttributes = [.foregroundColor: Theme.secondaryText]
+        tabBarController.tabBar.standardAppearance = appearance
+        tabBarController.tabBar.scrollEdgeAppearance = appearance
+        tabBarController.tabBar.tintColor = Theme.accent
+        tabBarController.tabBar.unselectedItemTintColor = Theme.secondaryText
+
+        window.rootViewController = tabBarController
+        window.makeKeyAndVisible()
+        self.window = window
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {

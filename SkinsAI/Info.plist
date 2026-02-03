@@ -21,5 +21,9 @@
 			</array>
 		</dict>
 	</dict>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Используется для выбора фото для анализа состояния кожи.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Используется для сканирования лица перед анализом акне.</string>
 </dict>
 </plist>
